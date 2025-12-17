@@ -16,7 +16,7 @@ const EDITION_IS_NOT_PAID = ![ApEdition.CLOUD, ApEdition.ENTERPRISE].includes(ED
 
 const EDITION_IS_NOT_CLOUD = EDITION !== ApEdition.CLOUD
 
-const MAX_ISSUES_EMAIL_LIMT = 50
+const MAX_ISSUES_EMAIL_LIMIT = 50
 
 export const emailService = (log: FastifyBaseLogger) => ({
     async sendInvitation({ userInvitation, invitationLink }: SendInvitationArgs): Promise<void> {
@@ -65,7 +65,7 @@ export const emailService = (log: FastifyBaseLogger) => ({
         })
 
         // TODO remove the hardcoded limit
-        const alerts = await alertsService(log).list({ projectId, cursor: undefined, limit: MAX_ISSUES_EMAIL_LIMT })
+        const alerts = await alertsService(log).list({ projectId, cursor: undefined, limit: MAX_ISSUES_EMAIL_LIMIT })
         const emails = alerts.data.filter((alert) => alert.channel === AlertChannel.EMAIL).map((alert) => alert.receiver)
         
         await emailSender(log).send({
@@ -96,7 +96,7 @@ export const emailService = (log: FastifyBaseLogger) => ({
         }
 
         // TODO remove the hardcoded limit
-        const alerts = await alertsService(log).list({ projectId, cursor: undefined, limit: MAX_ISSUES_EMAIL_LIMT })
+        const alerts = await alertsService(log).list({ projectId, cursor: undefined, limit: MAX_ISSUES_EMAIL_LIMIT })
         const emails = alerts.data.filter((alert) => alert.channel === AlertChannel.EMAIL).map((alert) => alert.receiver)
 
         await emailSender(log).send({
