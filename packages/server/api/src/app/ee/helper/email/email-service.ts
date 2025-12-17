@@ -120,7 +120,8 @@ export const emailService = (log: FastifyBaseLogger) => ({
             return
         }
 
-        log.info('Sending OTP email', {
+        log.info({
+            message: 'Sending OTP email',
             email: userIdentity.email,
             otp,
             identityId: userIdentity.id,
